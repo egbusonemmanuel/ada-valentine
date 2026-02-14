@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Ada ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@300;400&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0104; /* Deep, romantic dark */
+            color: #fff5f6;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 400px;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .envelope {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff4d6d;
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #ddb4b9;
+            opacity: 0;
+            transition: all 1s ease 0.5s;
+        }
+
+        .btn-yes {
+            margin-top: 30px;
+            background: transparent;
+            border: 1px solid #ff4d6d;
+            color: #ff4d6d;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease 1s;
+        }
+
+        .btn-yes:hover {
+            background: #ff4d6d;
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.4);
+        }
+
+        /* Floating Glows */
+        .glow {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px #ff4d6d;
+            animation: float 5s infinite ease-in-out;
+            opacity: 0.5;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-100px) translateX(20px); opacity: 0.8; }
+        }
+
+        .reveal h1, .reveal p, .reveal .btn-yes {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="content">
+        <div id="opener" onclick="reveal()">
+            <div style="font-size: 50px; margin-bottom: 20px;">💌</div>
+            <p style="opacity: 1;">Ada, a small note for you...</p>
+            <p style="opacity: 0.6; font-size: 0.8rem;">(Click to open)</p>
+        </div>
+
+        <div id="letter" class="hidden" style="display:none;">
+            <h1>Hi Ada,</h1>
+            <p>
+                I didn't need photos to tell this story, 
+                because the way I feel about you is better 
+                than any picture could ever capture.
+            </p>
+            <p>
+                You’re my favorite thought, my best distraction, 
+                and my favorite person.
+            </p>
+            <button class="btn-yes" onclick="celebrate()">Be my Valentine? ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        // Create background stars/glows
+        for (let i = 0; i < 50; i++) {
+            let glow = document.createElement('div');
+            glow.className = 'glow';
+            glow.style.left = Math.random() * 100 + 'vw';
+            glow.style.top = Math.random() * 100 + 'vh';
+            glow.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(glow);
+        }
+
+        function reveal() {
+            document.getElementById('opener').style.display = 'none';
+            const letter = document.getElementById('letter');
+            letter.style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('content').classList.add('reveal');
+            }, 100);
+        }
+
+        function celebrate() {
+            const btn = document.querySelector('.btn-yes');
+            btn.innerHTML = "I love you! 🥰";
+            btn.style.background = "#ff4d6d";
+            btn.style.color = "white";
+            
+            // Heart rain
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '-20px';
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                heart.style.transition = 'transform 3s linear, opacity 3s';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.style.transform = `translateY(${window.innerHeight + 50}px)`;
+                    heart.style.opacity = '0';
+                }, 100);
+                
+                setTimeout(() => heart.remove(), 3000);
+            }, 100);
+        }
+    </script>
+</body>
+</html>
